@@ -1,1 +1,1 @@
-# Personal-insights-on-future-AI
+# Personal-blog
