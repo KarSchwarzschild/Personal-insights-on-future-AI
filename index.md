@@ -1,74 +1,162 @@
 ---
 layout: default
 title: Engineering Notebook
-tagline: Silicon, Systems & Edge Intelligence
 ---
 
-<!-- 1. POSTS SECTION (Top, Prominent & High Visual Impact) -->
-<section style="margin-bottom: 3rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);">
-  <h1 style="font-size: 2.2rem; margin-top: 0; margin-bottom: 1.2rem; border-bottom: 2px solid #5c6bc0; padding-bottom: 0.5rem; font-weight: 700;">
-    Posts
-  </h1>
-  <ul style="list-style: none; padding-left: 0; margin: 0;">
+<style>
+  /* 3-Column Layout Container */
+  .blog-container {
+    display: grid;
+    grid-template-columns: 220px 1fr 280px;
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  /* Shared Card Styling */
+  .card-box {
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Left Sidebar Styling */
+  .left-sidebar .nav-item {
+    display: block;
+    padding: 8px 12px;
+    color: #b0b0b0;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  .left-sidebar .nav-item:hover, .left-sidebar .nav-item.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  .cat-btn {
+    display: inline-block;
+    background: #3a3a3a;
+    color: #ccc;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin: 3px;
+    text-decoration: none;
+  }
+  .cat-btn:hover { background: #5c6bc0; color: #fff; }
+
+  /* Center Posts Styling */
+  .post-card {
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .post-title {
+    font-size: 1.3rem;
+    margin: 8px 0;
+  }
+  .post-title a {
+    color: #e0e0e0;
+    text-decoration: none;
+  }
+  .post-title a:hover { color: #8c9eff; }
+
+  /* Right Sidebar (Condensed Intro & Quotes) */
+  .quote-box {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #b0b0b0;
+    border-left: 2px solid #5c6bc0;
+    padding-left: 10px;
+    margin-bottom: 12px;
+  }
+  .bio-text {
+    font-size: 0.85rem;
+    color: #cccccc;
+    line-height: 1.4;
+  }
+
+  /* Responsive Fallback */
+  @media (max-width: 900px) {
+    .blog-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="blog-container">
+
+  <!-- LEFT COLUMN: Categories & Navigation Index -->
+  <aside class="left-sidebar">
+    <div class="card-box">
+      <div style="font-weight: bold; margin-bottom: 12px; color: #8c9eff;">Navigation</div>
+      <a href="/" class="nav-item active">🏠 Home</a>
+      <a href="/archive" class="nav-item">📁 Archives</a>
+      <a href="/about" class="nav-item">👤 About Me</a>
+    </div>
+
+    <div class="card-box">
+      <div style="font-weight: bold; margin-bottom: 10px; font-size: 0.9rem; color: #8c9eff;"># Categories</div>
+      <div>
+        <a href="#arch" class="cat-btn">Architecture</a>
+        <a href="#edge-ai" class="cat-btn">Edge AI</a>
+        <a href="#systems" class="cat-btn">Systems</a>
+        <a href="#hardware" class="cat-btn">Hardware</a>
+        <a href="#agents" class="cat-btn">AI Agents</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER COLUMN: Primary Posts Feed -->
+  <main class="main-feed">
     {% for post in site.posts %}
-      <li style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-        <span style="display: block; font-size: 0.9rem; opacity: 0.6; margin-bottom: 0.2rem;">
-          {{ post.date | date: "%b %-d, %Y" }}
-        </span>
-        <h2 style="font-size: 1.5rem; margin: 0;">
-          <a href="{{ post.url | relative_url }}" style="text-decoration: none; font-weight: 600;">
-            {{ post.title | escape }}
-          </a>
+      <article class="post-card">
+        <div style="display: flex; gap: 6px;">
+          <span class="cat-btn" style="background: rgba(92,107,192,0.2); color: #8c9eff;">{{ post.categories | first | default: "Engineering" }}</span>
+        </div>
+        <h2 class="post-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
         </h2>
-      </li>
+        <p style="font-size: 0.88rem; color: #9e9e9e; margin-bottom: 10px;">
+          {{ post.excerpt | strip_html | truncate: 120 }}
+        </p>
+        <div style="font-size: 0.78rem; color: #757575;">
+          📅 {{ post.date | date: "%b %-d, %Y" }}
+        </div>
+      </article>
     {% endfor %}
-  </ul>
-  <div style="margin-top: 1rem;">
-    <a href="{{ "/feed.xml" | relative_url }}" style="font-size: 0.85rem; opacity: 0.7;">subscribe via RSS</a>
-  </div>
-</section>
+  </main>
 
-<!-- 2. ENGLISH SECTION (Muted Cool Blue Container, Smaller Font) -->
-<section style="font-size: 0.88rem; line-height: 1.5; padding: 1.2rem 1.5rem; background-color: rgba(92, 107, 192, 0.08); border-left: 3px solid #5c6bc0; border-radius: 0 6px 6px 0; margin-bottom: 1.5rem;">
-  <blockquote style="font-size: 0.85rem; margin: 0 0 1rem 0; font-style: italic; opacity: 0.85;">
-    "As you can see, the noise of daily operations treats me kindly enough—allowing me, despite the heavy gunfire of system constraints and hardware limits, this quiet walk through the land of ideas."
-    <br><span style="font-style: normal; display: block; margin-top: 0.3rem;">— Adapted from Karl Schwarzschild to Albert Einstein (1915)</span>
-  </blockquote>
+  <!-- RIGHT COLUMN: Condensed Intro & Quote -->
+  <aside class="right-sidebar">
+    <div class="card-box">
+      <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.95rem;">About / Intro</div>
+      
+      <!-- English Short Quote & Bio -->
+      <div class="quote-box">
+        “"As you can see, the noise of daily anxiety treats me kindly enough—allowing me, despite the heavy gunfire of system constraints and hardware limits, this quiet walk through the land of ideas."”
+        <div style="font-size: 0.75rem; margin-top: 4px; opacity: 0.7;">— Schwarzschild to Einstein (1915)</div>
+      </div>
+      
+      <p class="bio-text">
+        Welcome to my notebook. I write at the intersection of physical hardware and silicon intelligence—focusing on <strong>Computer Architecture</strong>, <strong>Edge AI</strong>, and <strong>Resilient Systems Design</strong>.
+      </p>
 
-  <p style="margin-bottom: 0.8rem;">
-    Welcome to my engineering notebook. I write at the intersection of physical hardware and silicon intelligence—where <strong>Computer Architecture</strong>, <strong>Edge AI</strong>, and <strong>Resilient Systems Design</strong> converge.
-  </p>
-  <p style="margin-bottom: 1rem;">
-    This space serves as a living record of my explorations into hardware-software co-design, deterministic execution, and low-level optimization. Here, strict constraints aren't bottlenecks; they are the exact boundary conditions that force elegant engineering.
-  </p>
+      <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
 
-  <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Core Focus Areas</h4>
-  <ul style="padding-left: 1.2rem; margin: 0;">
-    <li><strong>Computer Architecture & Hardware:</strong> Memory hierarchies, bus communication, low-latency execution, and microarchitectural trade-offs.</li>
-    <li><strong>Edge AI & Embedded Inferenz:</strong> Deploying lean, hardware-aware machine learning models directly onto resource-constrained silicon.</li>
-    <li><strong>Backend Architecture & AI Agents:</strong> State-machine control loops, low-overhead agentic workflows, and high-concurrency systems design.</li>
-  </ul>
-</section>
+      <!-- Condensed German Quote & Bio -->
+      <div class="quote-box" style="border-color: #66bb6a;" lang="de">
+        “"Wie Sie sehen, meint es der Alltag freundlich mit mir, indem er mir trotz heftigen Geschützfeuers harter Systemgrenzen und Hardware-Beschränkungen diesen Spaziergang im Ideenlande erlaubt."”
+      </div>
+      <p class="bio-text" style="font-size: 0.8rem; color: #a0a0a0;" lang="de">
+        Arbeit an Hardware-Software-Co-Design, deterministischer Ausführung und hardwarenaher Optimierung.
+      </p>
+    </div>
+  </aside>
 
-<!-- 3. DEUTSCH SECTION (Warm Slate/Emerald Container, Smaller Font) -->
-<section lang="de" style="font-size: 0.88rem; line-height: 1.5; padding: 1.2rem 1.5rem; background-color: rgba(102, 187, 106, 0.08); border-left: 3px solid #66bb6a; border-radius: 0 6px 6px 0;">
-  <h3 style="font-size: 1rem; margin-top: 0; margin-bottom: 0.8rem; color: #a5d6a7;">Deutsch</h3>
-  <blockquote style="font-size: 0.85rem; margin: 0 0 1rem 0; font-style: italic; opacity: 0.85;">
-    "Wie Sie sehen, meint es der Alltag freundlich mit mir, indem er mir trotz heftigen Geschützfeuers harter Systemgrenzen und Hardware-Beschränkungen diesen Spaziergang im Ideenlande erlaubt."
-    <br><span style="font-style: normal; display: block; margin-top: 0.3rem;">— Frei nach Karl Schwarzschild an Albert Einstein (1915)</span>
-  </blockquote>
-
-  <p style="margin-bottom: 0.8rem;">
-    Willkommen in meinem Ingenieurs-Notizbuch. Ich schreibe an der Schnittstelle von physischer Hardware und Silizium-Intelligenz—wo <strong>Computerarchitektur</strong>, <strong>Edge AI</strong> und <strong>belastbares Systemdesign</strong> aufeinandertreffen.
-  </p>
-  <p style="margin-bottom: 1rem;">
-    Diese Seite dient als fortlaufende Dokumentation meiner Arbeit an Hardware-Software-Co-Design, deterministischer Ausführung und hardwarenaher Optimierung. Strenge Beschränkungen sind hier keine Hindernisse, sondern genau die Randbedingungen, die zu eleganter Technik führen.
-  </p>
-
-  <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Schwerpunkte</h4>
-  <ul style="padding-left: 1.2rem; margin: 0;">
-    <li><strong>Computerarchitektur & Hardware:</strong> Speicherhierarchien, Bus-Kommunikation, latenzarme Ausführung und mikroarchitektonische Kompromisse.</li>
-    <li><strong>Edge AI & Eingebettete Inferenz:</strong> Schlanke, hardwarenahe KI-Modelle direkt auf ressourcenbeschränkter Hardware—ohne Cloud-Abhängigkeiten.</li>
-    <li><strong>Backend-Architektur & KI-Agenten:</strong> Deterministische Zustandsautomaten, schlanke Agenten-Workflows und hochparallele verteilte Systeme.</li>
-  </ul>
-</section>
+</div>
