@@ -17,14 +17,14 @@ layout: default
   </header>
 
   <div class="post-dashboard">
+    <div class="post-content e-content" itemprop="articleBody">
+      {{ content }}
+    </div>
+
     <aside class="post-toc" aria-label="Table of contents">
       <div class="toc-title">Contents</div>
       <nav id="post-toc"></nav>
     </aside>
-
-    <div class="post-content e-content" itemprop="articleBody">
-      {{ content }}
-    </div>
   </div>
 
   {%- if site.disqus.shortname -%}

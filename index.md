@@ -18,14 +18,15 @@ title: Engineering Notebook
 
   /* Bold "Engineering Notebook" masthead for the sidebar */
   .notebook-title {
-    font-size: 1.9rem;
-    font-weight: 800;
+    font-size: 2rem;
+    font-weight: 900;
     letter-spacing: -0.5px;
     color: #fff;
     line-height: 1.15;
     margin: 4px 0 18px;
     padding-bottom: 14px;
     border-bottom: 2px solid #5c6bc0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
   /* Global Reset for Dashboard Layout */
@@ -129,17 +130,19 @@ title: Engineering Notebook
     border-color: #5c6bc0;
   }
 
-  /* Right Column: Search Box */
+  /* Right Column: Search Box (compact, not full-width) */
   .search-box {
     width: 100%;
+    max-width: 320px;
     background: #2b2b2b;
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #fff;
-    padding: 12px 16px;
+    padding: 8px 14px;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     margin-bottom: 20px;
     outline: none;
+    box-sizing: border-box;
   }
   .search-box:focus { border-color: #5c6bc0; }
 
