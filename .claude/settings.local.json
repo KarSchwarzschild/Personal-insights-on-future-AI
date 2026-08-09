@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gem which *)",
+      "Bash(gem list *)",
+      "Bash(gem env *)",
+      "Bash(ls \"$\\(gem env gemdir \\)/gems\")",
+      "Bash(bundle show *)",
+      "Bash(gh api *)",
+      "WebFetch(domain:karschwarzschild.github.io)",
+      "Bash(curl -sL https://karschwarzschild.github.io/Personal-blog/ -o /tmp/live_index.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -sL https://karschwarzschild.github.io/Personal-blog/assets/main.css -o /tmp/main.css)"
+    ]
+  }
+}

@@ -13,19 +13,19 @@ title: Engineering Notebook
   }
   
   main.page-content {
-    padding-top: 0 !important;
+    padding: 0 !important;
   }
 
-  /* Update your Blog Container to stretch fully */
-  .blog-container {
-    display: grid;
-    grid-template-columns: 3fr 7fr;
-    gap: 32px;
-    height: 100vh;
-    padding: 20px 0;
-    box-sizing: border-box;
-    width: 100%;
-    /* Note: max-width and margin: 0 auto have been removed */
+  /* Bold "Engineering Notebook" masthead for the sidebar */
+  .notebook-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    line-height: 1.15;
+    margin: 4px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #5c6bc0;
   }
 
   /* Global Reset for Dashboard Layout */
@@ -36,12 +36,13 @@ title: Engineering Notebook
     background-color: #1e1e1e;
   }
 
-  /* 2-Column Layout Container: 30% Left, 70% Right */
+  /* 2-Column Layout Container: 30% Left, 70% Right
+     Height leaves room for the site header so nothing gets clipped */
   .blog-container {
     display: grid;
     grid-template-columns: 3fr 7fr;
     gap: 32px;
-    height: 100vh;
+    height: calc(100vh - 64px);
     padding: 20px;
     box-sizing: border-box;
     max-width: 1400px;
@@ -191,6 +192,8 @@ title: Engineering Notebook
   <!-- LEFT COLUMN: Post Index & Categories -->
   <aside class="left-sidebar">
     
+    <h1 class="notebook-title">Engineering Notebook</h1>
+
     <!-- Folder System Grouped by Year -->
     <div class="card-box">
       <div style="font-weight: bold; margin-bottom: 12px; font-size: 0.85rem; color: #8c9eff;">📁 Archives</div>
