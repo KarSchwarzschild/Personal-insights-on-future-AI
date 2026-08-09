@@ -4,11 +4,11 @@ title: Engineering Notebook
 ---
 
 <style>
-  /* 3-Column Layout Container */
+  /* 2-Column Layout Container: 30% Left, 70% Right */
   .blog-container {
     display: grid;
-    grid-template-columns: 220px 1fr 280px;
-    gap: 20px;
+    grid-template-columns: 3fr 7fr;
+    gap: 32px;
     margin-top: 10px;
   }
 
@@ -21,21 +21,38 @@ title: Engineering Notebook
     border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  /* Left Sidebar Styling */
-  .left-sidebar .nav-item {
-    display: block;
-    padding: 8px 12px;
-    color: #b0b0b0;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    margin-bottom: 4px;
+  /* Left Sidebar: Post Index */
+  .index-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
-  .left-sidebar .nav-item:hover, .left-sidebar .nav-item.active {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+  .index-item {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .index-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .index-title {
+    display: block;
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .index-title:hover { color: #8c9eff; }
+  .index-date {
+    font-size: 0.75rem;
+    color: #757575;
   }
 
+  /* Left Sidebar: Category Tags */
   .cat-btn {
     display: inline-block;
     background: #3a3a3a;
@@ -43,22 +60,23 @@ title: Engineering Notebook
     padding: 4px 10px;
     border-radius: 4px;
     font-size: 0.8rem;
-    margin: 3px;
+    margin: 4px 4px 0 0;
     text-decoration: none;
   }
   .cat-btn:hover { background: #5c6bc0; color: #fff; }
 
-  /* Center Posts Styling */
+  /* Right Column: Center Posts */
   .post-card {
     background-color: #2b2b2b;
     border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 16px;
+    padding: 28px; /* Increased padding for larger presence */
+    margin-bottom: 24px;
     border: 1px solid rgba(255, 255, 255, 0.05);
   }
   .post-title {
-    font-size: 1.3rem;
-    margin: 8px 0;
+    font-size: 1.8rem; /* Larger Title */
+    margin: 12px 0;
+    line-height: 1.2;
   }
   .post-title a {
     color: #e0e0e0;
@@ -66,19 +84,24 @@ title: Engineering Notebook
   }
   .post-title a:hover { color: #8c9eff; }
 
-  /* Right Sidebar (Condensed Intro & Quotes) */
+  /* Right Column: Bottom Intro */
+  .intro-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
   .quote-box {
-    font-size: 0.82rem;
-    line-height: 1.45;
+    font-size: 0.85rem;
+    line-height: 1.5;
     color: #b0b0b0;
-    border-left: 2px solid #5c6bc0;
-    padding-left: 10px;
+    border-left: 3px solid #5c6bc0;
+    padding-left: 14px;
     margin-bottom: 12px;
   }
   .bio-text {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: #cccccc;
-    line-height: 1.4;
+    line-height: 1.5;
   }
 
   /* Responsive Fallback */
@@ -91,72 +114,81 @@ title: Engineering Notebook
 
 <div class="blog-container">
 
-  <!-- LEFT COLUMN: Categories & Navigation Index -->
+  <!-- LEFT COLUMN (30%): Post Index & Categories -->
   <aside class="left-sidebar">
+    
+    <!-- Dynamic Post Index -->
     <div class="card-box">
-      <div style="font-weight: bold; margin-bottom: 12px; color: #8c9eff;">Navigation</div>
-      <a href="/" class="nav-item active">🏠 Home</a>
-      <a href="/archive" class="nav-item">📁 Archives</a>
-      <a href="/about" class="nav-item">👤 About Me</a>
+      <div style="font-weight: bold; margin-bottom: 16px; color: #8c9eff; border-bottom: 1px solid #444; padding-bottom: 8px;">📝 Post Index</div>
+      <ul class="index-list">
+        {% for post in site.posts %}
+          <li class="index-item">
+            <a href="{{ post.url | relative_url }}" class="index-title">{{ post.title | escape }}</a>
+            <span class="index-date">📅 {{ post.date | date: "%b %-d, %Y" }}</span>
+          </li>
+        {% endfor %}
+      </ul>
     </div>
 
+    <!-- Dynamic Categories -->
     <div class="card-box">
-      <div style="font-weight: bold; margin-bottom: 10px; font-size: 0.9rem; color: #8c9eff;"># Categories</div>
+      <div style="font-weight: bold; margin-bottom: 12px; font-size: 0.9rem; color: #8c9eff;"># Categories</div>
       <div>
-        <a href="#arch" class="cat-btn">Architecture</a>
-        <a href="#edge-ai" class="cat-btn">Edge AI</a>
-        <a href="#systems" class="cat-btn">Systems</a>
-        <a href="#hardware" class="cat-btn">Hardware</a>
-        <a href="#agents" class="cat-btn">AI Agents</a>
+        {% for category in site.categories %}
+          <a href="/category/{{ category | first | slugify }}" class="cat-btn">{{ category | first }}</a>
+        {% endfor %}
       </div>
     </div>
   </aside>
 
-  <!-- CENTER COLUMN: Primary Posts Feed -->
-  <main class="main-feed">
-    {% for post in site.posts %}
-      <article class="post-card">
-        <div style="display: flex; gap: 6px;">
-          <span class="cat-btn" style="background: rgba(92,107,192,0.2); color: #8c9eff;">{{ post.categories | first | default: "Engineering" }}</span>
-        </div>
-        <h2 class="post-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </h2>
-        <p style="font-size: 0.88rem; color: #9e9e9e; margin-bottom: 10px;">
-          {{ post.excerpt | strip_html | truncate: 120 }}
-        </p>
-        <div style="font-size: 0.78rem; color: #757575;">
-          📅 {{ post.date | date: "%b %-d, %Y" }}
-        </div>
-      </article>
-    {% endfor %}
-  </main>
+  <!-- RIGHT COLUMN (70%): Primary Posts Feed & Bottom Bio -->
+  <main class="right-content">
+    
+    <!-- Posts Feed -->
+    <div class="main-feed">
+      {% for post in site.posts %}
+        <article class="post-card">
+          <div style="display: flex; gap: 6px;">
+            {% for cat in post.categories %}
+              <span class="cat-btn" style="background: rgba(92,107,192,0.2); color: #8c9eff; margin: 0;">{{ cat }}</span>
+            {% endfor %}
+          </div>
+          <h2 class="post-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </h2>
+          <p style="font-size: 0.95rem; color: #9e9e9e; margin-bottom: 16px; line-height: 1.6;">
+            {{ post.excerpt | strip_html | truncate: 250 }}
+          </p>
+          <div style="font-size: 0.85rem; color: #757575;">
+            📅 {{ post.date | date: "%b %-d, %Y" }}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
 
-  <!-- RIGHT COLUMN: Condensed Intro & Quote -->
-  <aside class="right-sidebar">
-    <div class="card-box">
-      <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.95rem;">About / Intro</div>
+    <!-- Condensed Intro (Placed at the bottom of the feed) -->
+    <div class="intro-section">
+      <div style="font-weight: bold; margin-bottom: 16px; font-size: 1.1rem; color: #e0e0e0;">About the Author</div>
       
-      <!-- English Short Quote & Bio -->
+      <!-- English -->
       <div class="quote-box">
-        “"As you can see, the noise of daily anxiety treats me kindly enough—allowing me, despite the heavy gunfire of system constraints and hardware limits, this quiet walk through the land of ideas."”
-        <div style="font-size: 0.75rem; margin-top: 4px; opacity: 0.7;">— Schwarzschild to Einstein (1915)</div>
+        “As you can see, the noise of daily anxiety treats me kindly enough—allowing me, despite the heavy gunfire of system constraints and hardware limits, this quiet walk through the land of ideas.”
+        <div style="font-size: 0.75rem; margin-top: 6px; opacity: 0.7;">— Schwarzschild to Einstein (1915)</div>
       </div>
-      
       <p class="bio-text">
         Welcome to my notebook. I write at the intersection of physical hardware and silicon intelligence—focusing on <strong>Computer Architecture</strong>, <strong>Edge AI</strong>, and <strong>Resilient Systems Design</strong>.
       </p>
 
-      <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
+      <hr style="border: 0; border-top: 1px dashed #444; margin: 24px 0;">
 
-      <!-- Condensed German Quote & Bio -->
-      <div class="quote-box" style="border-color: #66bb6a;" lang="de">
-        “"Wie Sie sehen, meint es der Alltag freundlich mit mir, indem er mir trotz heftigen Geschützfeuers harter Systemgrenzen und Hardware-Beschränkungen diesen Spaziergang im Ideenlande erlaubt."”
+      <!-- Deutsch -->
+      <div class="quote-box" style="border-left-color: #66bb6a;" lang="de">
+        “Wie Sie sehen, meint es der Alltag freundlich mit mir, indem er mir trotz heftigen Geschützfeuers harter Systemgrenzen und Hardware-Beschränkungen diesen Spaziergang im Ideenlande erlaubt.”
       </div>
-      <p class="bio-text" style="font-size: 0.8rem; color: #a0a0a0;" lang="de">
+      <p class="bio-text" style="font-size: 0.85rem; color: #a0a0a0;" lang="de">
         Arbeit an Hardware-Software-Co-Design, deterministischer Ausführung und hardwarenaher Optimierung.
       </p>
     </div>
-  </aside>
 
+  </main>
 </div>
