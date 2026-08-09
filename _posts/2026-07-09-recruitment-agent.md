@@ -1,8 +1,11 @@
----
+﻿---
 layout: post
-title:  "Personal insight: The Edge AI Realist"
+title:  "Architectural Diagnostics for Hyper Scale Agentic Systems: From Outbound Orchestration to Global B2B SaaS Transferability"
 date:   2026-07-09 12:00:00 +1000
-categories: architecture,AI agent
+categories:
+  - architecture
+  - AI agent
+  - Enterprise AI
 ---
 
 # Architectural Diagnostics
