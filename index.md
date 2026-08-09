@@ -295,7 +295,7 @@ title: Engineering Notebook
         “Wie Sie sehen, meint es der Alltag freundlich mit mir, indem er mir trotz heftigen Geschützfeuers harter Systemgrenzen und Hardware-Beschränkungen diesen Spaziergang im Ideenlande erlaubt.”
       </div>
       <p class="bio-text" style="font-size: 0.8rem; color: #a0a0a0;" lang="de">
-        Arbeit an Hardware-Software-Co-Design, deterministischer Ausführung und hardwarenaher Optimierung.
+        Willkommen in meinem Notizbuch. Ich schreibe an der Schnittstelle von physischer Hardware und Siliziumintelligenz – mit Schwerpunkt auf <strong>Computerarchitektur</strong>, <strong>Edge-KI</strong> und <strong>Resilientem Systemdesign</strong>.
       </p>
     </div>
   </main>
