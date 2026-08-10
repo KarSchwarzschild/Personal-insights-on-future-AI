@@ -9,8 +9,8 @@ script watches the _posts/ directory and does that for you:
   * It detects when a .md file appears or changes.
   * It waits until the content has been stable for a few seconds, so a file
     that is still being written is not pushed halfway through.
-  * It stages, commits, and pushes only the _posts/ changes over HTTPS (your
-    SSH remote fails host-key verification on this machine).
+  * It stages, commits, and pushes only the _posts/ changes to the repo's
+    "origin" remote (SSH), the same way a manual `git push` works.
 
 Usage:
     python auto_publish.py            # watch _posts/ until Ctrl+C
@@ -30,7 +30,10 @@ import time
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(REPO, "_posts")
-REMOTE_URL = "https://github.com/KarSchwarzschild/Personal-blog.git"
+# Push to the repo's configured remote ("origin"), which is SSH
+# (git@github.com:KarSchwarzschild/Personal-blog) — HTTPS fails here because
+# this machine has no stored HTTPS credential for git.
+REMOTE = "origin"
 BRANCH = "main"
 
 POLL_SECONDS = 3
@@ -118,7 +121,10 @@ def publish():
         print("[auto-publish] commit failed: " + c.stderr.strip()); return
     print("[auto-publish] pushing to GitHub Pages...")
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or BRANCH
-    p = git("push", REMOTE_URL, branch)
+    p = git("push", REMOTE, branch)
+    if p.returncode != 0 and "ssh" in p.stderr.lower():
+        print("[auto-publish] SSH push failed — check that your SSH key is loaded")
+        print("              (ssh-add -l) and that the agent is running.")
     if p.returncode == 0:
         print("[auto-publish] published OK — GitHub Pages will rebuild shortly.")
     else:
